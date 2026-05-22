@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #420-MAHIRA | ApexDigital Systems</title>
+    <meta name="description" content="Official invoice for services rendered by ApexDigital Systems to Mahira. Payment is overdue.">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #6366f1;
+            --accent-secondary: #a855f7;
+            --accent-pink: #ec4899;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+            --danger: #ef4444;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        /* Abstract glowing backgrounds */
+        .ambient-glow-1 {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: -200px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(0,0,0,0) 70%);
+            bottom: -150px;
+            left: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Layout */
+        .sidebar-controls {
+            width: 380px;
+            background: rgba(10, 15, 26, 0.85);
+            border-right: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        /* Typography & Headings */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-title {
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--text-main), var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Control Panel Styles */
+        .control-group {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .control-group-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-secondary);
+            font-weight: 800;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-container:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .checkbox-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .checkbox-price {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-pink);
+        }
+
+        .checkbox-input {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--card-border);
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-input:checked {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+        }
+
+        .checkbox-input:checked::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.75rem;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Sliders */
+        .slider-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .slider-val {
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .custom-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 8px var(--accent-primary);
+            transition: transform 0.1s ease;
+        }
+
+        .custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Inputs */
+        .text-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .text-input-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .custom-text-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+            color: white;
+            font-family: inherit;
+            outline: none;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .custom-text-input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        /* Custom Charge Builder */
+        .add-charge-btn {
+            background: transparent;
+            border: 1px dashed var(--accent-secondary);
+            color: var(--accent-secondary);
+            border-radius: 8px;
+            padding: 0.6rem;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-charge-btn:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-style: solid;
+        }
+
+        /* Invoice Container */
+        .invoice-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            position: relative;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stamp overlay */
+        .overdue-stamp {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            border: 4px dashed var(--danger);
+            color: var(--danger);
+            padding: 0.5rem 1rem;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1.25rem;
+            letter-spacing: 0.1em;
+            transform: rotate(12deg);
+            border-radius: 8px;
+            opacity: 0.85;
+            pointer-events: none;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+            animation: stampPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes stampPulse {
+            0%, 100% { transform: rotate(12deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.05); }
+        }
+
+        /* Invoice Header */
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 2rem;
+        }
+
+        .company-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .company-logo i {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+        }
+
+        .company-details {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .invoice-meta {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .invoice-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-row {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .meta-row span {
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+
+        /* Invoice Addresses */
+        .invoice-billing-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .billing-col {
+            flex: 1;
+        }
+
+        .billing-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .billing-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .billing-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .warning-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* Invoice Table */
+        .invoice-table-wrapper {
+            margin-top: 1rem;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .invoice-table th {
+            border-bottom: 2px solid var(--card-border);
+            padding: 0.75rem 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .invoice-table td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .invoice-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .invoice-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .item-desc {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .item-subtext {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .item-amount {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .item-amount.discount {
+            color: var(--success);
+        }
+
+        .item-amount.penalty {
+            color: var(--accent-pink);
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* Invoice Summary */
+        .invoice-summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        .summary-block {
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .summary-row span:last-child {
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+
+        .summary-total {
+            border-top: 2px solid var(--card-border);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            font-size: 1.25rem;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .summary-total span:last-child {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: var(--font-mono);
+            font-weight: 800;
+        }
+
+        /* Invoice Footer / Buttons */
+        .invoice-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--card-border);
+            padding-top: 2rem;
+            position: relative;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Custom escape logic button */
+        .btn-dispute {
+            position: relative;
+            transition: transform 0.1s ease;
+        }
+
+        /* Modals & Popups */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: #0d1220;
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-icon.processing {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+            animation: spin 1.5s linear infinite;
+        }
+
+        .modal-icon.failed {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .modal-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .modal-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .scanner-container {
+            width: 100%;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .scanner-line {
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-secondary), transparent);
+            position: absolute;
+            top: 0;
+            animation: scan 2s linear infinite;
+            box-shadow: 0 0 15px var(--accent-secondary);
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            50% { top: 146px; }
+            100% { top: 0; }
+        }
+
+        .organ-graphic {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.65;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            45% { transform: scale(1.05); }
+            60% { transform: scale(1.15); }
+        }
+
+        /* Dispute Notification Popups */
+        .toast-notification {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #111827;
+            border-left: 4px solid var(--danger);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            border-right: 1px solid var(--card-border);
+            border-radius: 0 12px 12px 0;
+            padding: 1.25rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 200;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast-notification.active {
+            transform: translateY(0);
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+            color: var(--danger);
+        }
+
+        .toast-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .toast-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Watermark & Printing styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                display: block;
+            }
+            .sidebar-controls, .ambient-glow-1, .ambient-glow-2, .invoice-actions, .overdue-stamp {
+                display: none !important;
+            }
+            .main-content {
+                padding: 0;
+            }
+            .invoice-card {
+                border: none;
+                box-shadow: none;
+                background: white;
+                color: black;
+                width: 100%;
+                max-width: 100%;
+                padding: 0;
+            }
+            .company-logo, .company-logo i, .invoice-title, .billing-name, .summary-total, .summary-total span:last-child {
+                background: none !important;
+                -webkit-text-fill-color: initial !important;
+                color: black !important;
+            }
+            .invoice-table th {
+                border-bottom: 2px solid #ddd;
+                color: #555;
+            }
+            .invoice-table td {
+                border-bottom: 1px solid #eee;
+                color: black;
+            }
+            .item-desc {
+                color: black;
+            }
+            .summary-total {
+                border-top: 2px solid #ddd;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar-controls {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--card-border);
+            }
+            .main-content {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .invoice-card {
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+            .invoice-header {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .invoice-meta {
+                text-align: left;
+            }
+            .invoice-billing-details {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .summary-block {
+                width: 100%;
+            }
+            .invoice-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- SIDEBAR CONTROLS -->
+    <aside class="sidebar-controls">
+        <div>
+            <h2 class="sidebar-title">
+                <i class="fa-solid fa-sliders"></i> Developer Console
+            </h2>
+            <p class="section-desc">Customize the billing values and activate "friend tax" penalties in real-time.</p>
+        </div>
+
+        <!-- Section 1: Client Customization -->
+        <div class="control-group">
+            <span class="control-group-title">Target Client Settings</span>
+            <div class="text-input-wrapper">
+                <label class="text-input-label" for="client-name">Target Friend's Name</label>
+                <input type="text" id="client-name" class="custom-text-input" value="MAHIRA THE BROKE">
+            </div>
+            <div class="text-input-wrapper">
+                <label class="text-input-label" for="client-company">Target Company Name</label>
+                <input type="text" id="client-company" class="custom-text-input" value="Mahira's Empty Purse Ltd">
+            </div>
+        </div>
+
+        <!-- Section 2: Toggleable Joke Fees -->
+        <div class="control-group">
+            <span class="control-group-title">Surcharges & Penalty Fees</span>
+            
+            <label class="checkbox-container">
+                <div class="checkbox-info">
+                    <span class="checkbox-label">Emotional Damage Tax</span>
+                    <span class="checkbox-price">+Rs. 2,500</span>
+                </div>
+                <input type="checkbox" class="checkbox-input joke-item-checkbox" data-name="Emotional Support During Debugging" data-price="2500" checked>
+            </label>
+
+            <label class="checkbox-container">
+                <div class="checkbox-info">
+                    <span class="checkbox-label">"Is it done?" Spam Penalty</span>
+                    <span class="checkbox-price">+Rs. 1,500</span>
+                </div>
+                <input type="checkbox" class="checkbox-input joke-item-checkbox" data-name="'Is it done yet?' Spam surcharge" data-price="1500">
+            </label>
+
+            <label class="checkbox-container">
+                <div class="checkbox-info">
+                    <span class="checkbox-label">Chai & Paratha Delivery</span>
+                    <span class="checkbox-price">+Rs. 850</span>
+                </div>
+                <input type="checkbox" class="checkbox-input joke-item-checkbox" data-name="Urgent Chai/Paratha coding fueling tax" data-price="850">
+            </label>
+
+            <label class="checkbox-container">
+                <div class="checkbox-info">
+                    <span class="checkbox-label">Vague Spec Changes Fee</span>
+                    <span class="checkbox-price">+Rs. 4,000</span>
+                </div>
+                <input type="checkbox" class="checkbox-input joke-item-checkbox" data-name="Deciphering vague audio messages tax" data-price="4000">
+            </label>
+        </div>
+
+        <!-- Section 3: Friendship Discount Customizer -->
+        <div class="control-group">
+            <span class="control-group-title">Friendship Discount Level</span>
+            <div class="slider-wrapper">
+                <div class="slider-header">
+                    <span>Friendship Loyalty</span>
+                    <span class="slider-val" id="loyalty-val">70%</span>
+                </div>
+                <input type="range" id="loyalty-slider" class="custom-slider" min="0" max="100" value="70">
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-header">
+                    <span>Friendship Discount</span>
+                    <span class="slider-val" id="discount-val">Rs. 3,000</span>
+                </div>
+                <input type="range" id="discount-slider" class="custom-slider" min="0" max="8000" step="500" value="3000">
+            </div>
+        </div>
+
+        <!-- Section 4: Add Custom Charge -->
+        <div class="control-group">
+            <span class="control-group-title">Inject Custom Surcharge</span>
+            <div class="text-input-wrapper">
+                <label class="text-input-label" for="custom-item-name">Fee Description</label>
+                <input type="text" id="custom-item-name" class="custom-text-input" placeholder="e.g. Asking for a logo adjustment">
+            </div>
+            <div class="text-input-wrapper">
+                <label class="text-input-label" for="custom-item-price">Price (Rs.)</label>
+                <input type="number" id="custom-item-price" class="custom-text-input" placeholder="e.g. 1500" min="0">
+            </div>
+            <button type="button" class="add-charge-btn" id="btn-add-custom-charge">
+                <i class="fa-solid fa-plus"></i> Add Charge
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN BILLING VIEW -->
+    <main class="main-content">
+        <div class="invoice-card" id="invoice">
+            <!-- Stamp -->
+            <div class="overdue-stamp">Overdue</div>
+
+            <!-- Invoice Header -->
+            <header class="invoice-header">
+                <div>
+                    <div class="company-logo">
+                        <i class="fa-solid fa-rocket-laugh"></i> ApexDigital Systems
+                    </div>
+                    <div class="company-details">
+                        Premium Web Development & Prank Engineering Ltd.<br>
+                        69/420 Sarcasm Avenue, Local Host<br>
+                        developers@apex-systems.io
+                    </div>
+                </div>
+                <div class="invoice-meta">
+                    <div class="invoice-title">INVOICE</div>
+                    <div class="meta-row">Invoice No: <span id="inv-no">#420-MAHIRA</span></div>
+                    <div class="meta-row">Date: <span id="inv-date">May 23, 2026</span></div>
+                    <div class="meta-row">Due Date: <span style="color: var(--danger);" id="inv-due">Yesterday (Urgent)</span></div>
+                </div>
+            </header>
+
+            <!-- Invoice Addresses -->
+            <section class="invoice-billing-details">
+                <div class="billing-col">
+                    <div class="billing-title">Billed To</div>
+                    <div class="billing-name" id="billed-to-name">MAHIRA THE BROKE</div>
+                    <div class="billing-info" id="billed-to-company">Mahira's Empty Purse Ltd</div>
+                    <div class="billing-info">mahira.the.broke@gmail.com</div>
+                    <div class="warning-badge">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Subject has zero balance history
+                    </div>
+                </div>
+                <div class="billing-col" style="text-align: right; display: flex; flex-direction: column; align-items: flex-end;">
+                    <div class="billing-title">Payment Status</div>
+                    <div class="warning-badge" style="font-size: 0.85rem; padding: 0.4rem 0.8rem; margin: 0;">
+                        <i class="fa-solid fa-clock"></i> OVERDUE BY 1 DAY
+                    </div>
+                </div>
+            </section>
+
+            <!-- Invoice Table -->
+            <section class="invoice-table-wrapper">
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Item Description</th>
+                            <th class="text-right">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items-body">
+                        <!-- Items rendered via JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Invoice Summary -->
+            <section class="invoice-summary">
+                <div class="summary-block">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">Rs. 0</span>
+                    </div>
+                    <div class="summary-row" id="loyalty-summary-row" style="display: none;">
+                        <span>Loyalty Penalty Tax</span>
+                        <span id="summary-loyalty-tax" class="item-amount penalty">Rs. 0</span>
+                    </div>
+                    <div class="summary-row" id="discount-summary-row">
+                        <span>Friend's Discount</span>
+                        <span id="summary-discount" class="item-amount discount">Rs. 0</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total Due</span>
+                        <span id="summary-total">Rs. 0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Invoice Actions -->
+            <footer class="invoice-actions">
+                <button type="button" class="btn btn-primary" id="btn-pay">
+                    <i class="fa-solid fa-credit-card"></i> Pay Invoice Now
+                </button>
+                <button type="button" class="btn btn-secondary btn-dispute" id="btn-dispute">
+                    <i class="fa-solid fa-circle-question"></i> Dispute Charges
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Print Invoice
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <!-- MODAL FOR PAYMENT FLOW -->
+    <div class="modal-overlay" id="modal-payment">
+        <div class="modal">
+            <div class="modal-icon processing" id="modal-icon">
+                <i class="fa-solid fa-spinner" id="icon-inner"></i>
+            </div>
+            <h3 class="modal-title" id="modal-title">Initiating Secure Gateway</h3>
+            <p class="modal-text" id="modal-text">Connecting to Friendship Bank International...</p>
+            
+            <div id="scanner-wrapper" style="display: none; width: 100%;">
+                <div class="scanner-container">
+                    <div class="scanner-line"></div>
+                    <i class="fa-solid fa-kidney organ-graphic"></i>
+                </div>
+                <p class="modal-text" style="font-weight: bold; color: var(--accent-pink);">
+                    Align Left Kidney with webcam. Scanning matching organ donor...
+                </p>
+            </div>
+
+            <div class="invoice-actions" id="modal-actions" style="display: none; width: 100%; border: none; margin: 0; padding: 0;">
+                <button type="button" class="btn btn-primary" id="btn-modal-action">Sell Kidney Now</button>
+                <button type="button" class="btn btn-secondary" id="btn-modal-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-notification" id="toast">
+        <div class="toast-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="toast-content">
+            <span class="toast-title">Dispute Request Blocked</span>
+            <span class="toast-desc" id="toast-message">Friendship terms clause 4.2: developer is always right.</span>
+        </div>
+    </div>
+
+    <script>
+        // Core base items (updated for Mahira: Domain, Website design, KFC for team)
+        const baseItems = [
+            { name: "DOMAIN HOSTING", subtext: "Premium server hosting with 99.9% uptime and zero tolerance for friendship excuses", price: 5000 },
+            { name: "WEBSITE DESIGN", subtext: "State-of-the-art interactive website layout designed with maximum caffeine power", price: 8000 },
+            { name: "KFC FOR THE TEAM", subtext: "Zinger burgers + bucket meal to keep the developer team from passing out", price: 2500 }
+        ];
+
+        let customItems = [];
+        
+        // Date handling
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('inv-date').innerText = today.toLocaleDateString('en-US', options);
+        
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+        document.getElementById('inv-due').innerText = yesterday.toLocaleDateString('en-US', options) + " (Overdue)";
+
+        // Elements
+        const clientNameInput = document.getElementById('client-name');
+        const clientCompanyInput = document.getElementById('client-company');
+        const loyaltySlider = document.getElementById('loyalty-slider');
+        const loyaltyVal = document.getElementById('loyalty-val');
+        const discountSlider = document.getElementById('discount-slider');
+        const discountVal = document.getElementById('discount-val');
+        const btnAddCustomCharge = document.getElementById('btn-add-custom-charge');
+        const customItemName = document.getElementById('custom-item-name');
+        const customItemPrice = document.getElementById('custom-item-price');
+
+        const billedToName = document.getElementById('billed-to-name');
+        const billedToCompany = document.getElementById('billed-to-company');
+        const invoiceItemsBody = document.getElementById('invoice-items-body');
+        
+        const summarySubtotal = document.getElementById('summary-subtotal');
+        const loyaltySummaryRow = document.getElementById('loyalty-summary-row');
+        const summaryLoyaltyTax = document.getElementById('summary-loyalty-tax');
+        const discountSummaryRow = document.getElementById('discount-summary-row');
+        const summaryDiscount = document.getElementById('summary-discount');
+        const summaryTotal = document.getElementById('summary-total');
+
+        const invNo = document.getElementById('inv-no');
+
+        // Dynamic rendering
+        function updateInvoice() {
+            // Update Client Details
+            const name = clientNameInput.value.trim() || "MAHIRA THE BROKE";
+            const company = clientCompanyInput.value.trim() || "Mahira's Empty Purse Ltd";
+            
+            billedToName.innerText = name;
+            billedToCompany.innerText = company;
+            invNo.innerText = `#420-${name.toUpperCase().replace(/[^A-Z0-9]/g, '-')}`;
+
+            // Update discount & loyalty tax labels
+            const loyalty = parseInt(loyaltySlider.value);
+            const discount = parseInt(discountSlider.value);
+            
+            loyaltyVal.innerText = `${loyalty}%`;
+            discountVal.innerText = `Rs. ${discount.toLocaleString()}`;
+
+            // Clear dynamic elements
+            invoiceItemsBody.innerHTML = '';
+
+            // Render Base Items
+            let subtotal = 0;
+            baseItems.forEach(item => {
+                subtotal += item.price;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div class="item-desc">${item.name}</div>
+                        <div class="item-subtext">${item.subtext}</div>
+                    </td>
+                    <td class="item-amount">Rs. ${item.price.toLocaleString()}</td>
+                `;
+                invoiceItemsBody.appendChild(tr);
+            });
+
+            // Render Toggleable Joke Surcharges
+            const checkedJokeCheckboxes = document.querySelectorAll('.joke-item-checkbox:checked');
+            checkedJokeCheckboxes.forEach(cb => {
+                const name = cb.getAttribute('data-name');
+                const price = parseInt(cb.getAttribute('data-price'));
+                subtotal += price;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div class="item-desc">${name.toUpperCase()}</div>
+                        <div class="item-subtext">Special friendship request fee injected dynamically</div>
+                    </td>
+                    <td class="item-amount penalty">+Rs. ${price.toLocaleString()}</td>
+                `;
+                invoiceItemsBody.appendChild(tr);
+            });
+
+            // Render Custom Injected Charges
+            customItems.forEach((item, index) => {
+                subtotal += item.price;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div class="item-desc">${item.name.toUpperCase()}</div>
+                        <div class="item-subtext">Custom developer charge
+                            <span style="color: var(--danger); cursor: pointer; margin-left: 10px;" onclick="removeCustomCharge(${index})">
+                                <i class="fa-solid fa-trash-can"></i> Remove
+                            </span>
+                        </div>
+                    </td>
+                    <td class="item-amount penalty">+Rs. ${item.price.toLocaleString()}</td>
+                `;
+                invoiceItemsBody.appendChild(tr);
+            });
+
+            // Calculate Loyalty Penalty if loyalty is low (< 50%)
+            let loyaltyTax = 0;
+            if (loyalty < 50) {
+                // Formula: 200 Rs per percentage point below 50%
+                loyaltyTax = (50 - loyalty) * 200;
+                subtotal += loyaltyTax;
+                loyaltySummaryRow.style.display = 'flex';
+                summaryLoyaltyTax.innerText = `+Rs. ${loyaltyTax.toLocaleString()}`;
+            } else {
+                loyaltySummaryRow.style.display = 'none';
+            }
+
+            // Apply Friendship discount (capped at subtotal)
+            const finalDiscount = Math.min(discount, subtotal);
+            
+            if (finalDiscount > 0) {
+                discountSummaryRow.style.display = 'flex';
+                // Update discount text label
+                const discountTitleSpan = discountSummaryRow.querySelector('span:first-child');
+                discountTitleSpan.innerText = `${name}'s Friend Discount`;
+                summaryDiscount.innerText = `-Rs. ${finalDiscount.toLocaleString()}`;
+            } else {
+                discountSummaryRow.style.display = 'none';
+            }
+
+            const total = Math.max(0, subtotal - finalDiscount);
+
+            // Update Summary Elements
+            summarySubtotal.innerText = `Rs. ${subtotal.toLocaleString()}`;
+            summaryTotal.innerText = `Rs. ${total.toLocaleString()}`;
+
+            // Also update the button text to show the amount
+            document.getElementById('btn-pay').innerHTML = `<i class="fa-solid fa-credit-card"></i> Pay Invoice (Rs. ${total.toLocaleString()})`;
+        }
+
+        // Add Custom Charge
+        btnAddCustomCharge.addEventListener('click', () => {
+            const name = customItemName.value.trim();
+            const price = parseInt(customItemPrice.value);
+
+            if (!name || isNaN(price) || price < 0) {
+                alert("Please enter a valid charge description and positive amount.");
+                return;
+            }
+
+            customItems.push({ name, price });
+            customItemName.value = '';
+            customItemPrice.value = '';
+            updateInvoice();
+        });
+
+        // Remove Custom Charge
+        window.removeCustomCharge = function(index) {
+            customItems.splice(index, 1);
+            updateInvoice();
+        };
+
+        // Event Listeners for controls
+        clientNameInput.addEventListener('input', updateInvoice);
+        clientCompanyInput.addEventListener('input', updateInvoice);
+        
+        loyaltySlider.addEventListener('input', () => {
+            if (parseInt(loyaltySlider.value) === 0) {
+                showToast("Loyalty level set to 0. Developer patience depleted. Loyalty tax activated.");
+            }
+            updateInvoice();
+        });
+
+        discountSlider.addEventListener('input', updateInvoice);
+
+        // Listen for all joke checkbox changes
+        document.querySelectorAll('.joke-item-checkbox').forEach(cb => {
+            cb.addEventListener('change', updateInvoice);
+        });
+
+
+        // PAY NOW BUTTON FLOW
+        const payModal = document.getElementById('modal-payment');
+        const modalIcon = document.getElementById('modal-icon');
+        const iconInner = document.getElementById('icon-inner');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+        const scannerWrapper = document.getElementById('scanner-wrapper');
+        const modalActions = document.getElementById('modal-actions');
+        const btnModalAction = document.getElementById('btn-modal-action');
+        const btnModalClose = document.getElementById('btn-modal-close');
+
+        document.getElementById('btn-pay').addEventListener('click', () => {
+            const name = clientNameInput.value.trim() || "MAHIRA THE BROKE";
+            
+            // Reset modal styles
+            payModal.classList.add('active');
+            modalIcon.className = "modal-icon processing";
+            iconInner.className = "fa-solid fa-spinner";
+            modalTitle.innerText = "Initiating Secure Gateway";
+            modalText.innerText = "Connecting to Friendship Bank International...";
+            scannerWrapper.style.display = "none";
+            modalActions.style.display = "none";
+
+            // Step 1: Simulate bank connect
+            setTimeout(() => {
+                modalText.innerText = `Verifying ${name}'s account balance...`;
+                
+                // Step 2: Inadequate balance message
+                setTimeout(() => {
+                    modalIcon.className = "modal-icon failed";
+                    iconInner.className = "fa-solid fa-circle-exclamation";
+                    modalTitle.innerText = "Payment Refused";
+                    modalText.innerHTML = `<strong>Error 402: Insufficient Funds</strong><br>Reason: ${name}'s balance is 0.00. Friendship status does not allow overdrafts.`;
+                    
+                    // Step 3: Propose Kidney collateral
+                    setTimeout(() => {
+                        modalIcon.className = "modal-icon processing";
+                        iconInner.className = "fa-solid fa-fingerprint";
+                        modalTitle.innerText = "Alternative Collateral Required";
+                        modalText.innerText = "Friendship Bank requires physical equity to complete this payment.";
+                        scannerWrapper.style.display = "block";
+                        modalActions.style.display = "flex";
+                        btnModalAction.innerText = `Sell ${name}'s Kidney`;
+                    }, 2500);
+
+                }, 2000);
+
+            }, 1500);
+        });
+
+        // Kidney selection flow
+        btnModalAction.addEventListener('click', () => {
+            const name = clientNameInput.value.trim() || "MAHIRA THE BROKE";
+            modalIcon.className = "modal-icon processing";
+            iconInner.className = "fa-solid fa-spinner";
+            modalTitle.innerText = `Harvesting ${name}'s Kidney`;
+            modalText.innerText = "Scanning blood type... Please stand in front of webcam and cough.";
+            scannerWrapper.style.display = "block";
+            modalActions.style.display = "none";
+
+            setTimeout(() => {
+                modalIcon.className = "modal-icon success";
+                iconInner.className = "fa-solid fa-check";
+                modalTitle.innerText = "Harvest Completed Successfully";
+                modalText.innerHTML = `${name}'s left kidney successfully sold on the digital exchange.<br><strong>Invoice Paid in Full!</strong><br>A confirmation certificate has been sent to Mahira's parents.`;
+                scannerWrapper.style.display = "none";
+                modalActions.style.display = "flex";
+                btnModalAction.style.display = "none"; // Hide auction button
+            }, 3000);
+        });
+
+        btnModalClose.addEventListener('click', () => {
+            payModal.classList.remove('active');
+            btnModalAction.style.display = "block"; // Reset button state
+        });
+
+
+        // DISPUTE BUTTON ESCAPING MECHANISM
+        const disputeBtn = document.getElementById('btn-dispute');
+        let disputeAttempts = 0;
+
+        const funnyDisputeMsgs = [
+            "Friendship terms clause 4.2: Developer is always right.",
+            "ERROR 403: Dispute mechanism disabled for bargaining friends.",
+            "Nice try. Please submit Rs. 500 processing fee to open a dispute.",
+            "Dispute rejected: You agreed to this when you sent that 'urgently do this bro' WhatsApp message.",
+            "We have analyzed your complaint and determined you are being dramatic.",
+            "Disputing this invoice has added Rs. 500 dispute administration penalty tax to the total.",
+            "Your friendship loyalty level is too low to perform this action."
+        ];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 4000);
+        }
+
+        // Hover escaping behavior
+        disputeBtn.addEventListener('mouseover', (e) => {
+            if (disputeAttempts < 6) {
+                // Generate a random translation vector
+                const randomX = (Math.random() - 0.5) * 200; // -100px to 100px
+                const randomY = (Math.random() - 0.5) * 100;  // -50px to 50px
+                
+                disputeBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                disputeAttempts++;
+            }
+        });
+
+        // Click handler (in case they manage to click it)
+        disputeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Reset position
+            disputeBtn.style.transform = 'translate(0, 0)';
+            disputeAttempts = 0;
+
+            // Pick a funny message
+            const randomMsg = funnyDisputeMsgs[Math.floor(Math.random() * funnyDisputeMsgs.length)];
+            showToast(randomMsg);
+            
+            // Add custom penalty item if they click too much
+            customItems.push({ name: "Dispute Administration Penalty Fee", price: 500 });
+            updateInvoice();
+        });
+
+        // Initial setup
+        updateInvoice();
+    </script>
+</body>
+</html>
